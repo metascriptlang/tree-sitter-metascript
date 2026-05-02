@@ -1,5 +1,45 @@
 [
   {
+    "type": "actor_declaration",
+    "named": true,
+    "fields": {
+      "body": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "class_body",
+            "named": true
+          }
+        ]
+      },
+      "name": {
+        "multiple": false,
+        "required": true,
+        "types": [
+          {
+            "type": "type_identifier",
+            "named": true
+          }
+        ]
+      }
+    },
+    "children": {
+      "multiple": true,
+      "required": false,
+      "types": [
+        {
+          "type": "macro_decorator",
+          "named": true
+        },
+        {
+          "type": "type_parameters",
+          "named": true
+        }
+      ]
+    }
+  },
+  {
     "type": "arguments",
     "named": true,
     "fields": {},
@@ -1047,6 +1087,10 @@
       "required": false,
       "types": [
         {
+          "type": "actor_declaration",
+          "named": true
+        },
+        {
           "type": "block",
           "named": true
         },
@@ -1402,6 +1446,10 @@
           {
             "type": "identifier",
             "named": true
+          },
+          {
+            "type": "operator_identifier",
+            "named": true
           }
         ]
       }
@@ -1654,6 +1702,10 @@
         "multiple": false,
         "required": true,
         "types": [
+          {
+            "type": "actor_declaration",
+            "named": true
+          },
           {
             "type": "block",
             "named": true
@@ -2210,6 +2262,10 @@
       "multiple": true,
       "required": true,
       "types": [
+        {
+          "type": "actor_declaration",
+          "named": true
+        },
         {
           "type": "array",
           "named": true
@@ -2805,6 +2861,10 @@
           {
             "type": "identifier",
             "named": true
+          },
+          {
+            "type": "operator_identifier",
+            "named": true
           }
         ]
       }
@@ -2881,6 +2941,10 @@
           {
             "type": "identifier",
             "named": true
+          },
+          {
+            "type": "operator_identifier",
+            "named": true
           }
         ]
       }
@@ -2942,6 +3006,10 @@
         "multiple": false,
         "required": true,
         "types": [
+          {
+            "type": "actor_declaration",
+            "named": true
+          },
           {
             "type": "block",
             "named": true
@@ -3221,6 +3289,10 @@
         "required": true,
         "types": [
           {
+            "type": "actor_declaration",
+            "named": true
+          },
+          {
             "type": "block",
             "named": true
           },
@@ -3499,6 +3571,10 @@
       "required": true,
       "types": [
         {
+          "type": "actor_declaration",
+          "named": true
+        },
+        {
           "type": "array",
           "named": true
         },
@@ -3757,6 +3833,10 @@
       "required": true,
       "types": [
         {
+          "type": "actor_declaration",
+          "named": true
+        },
+        {
           "type": "block",
           "named": true
         },
@@ -3907,6 +3987,10 @@
         "types": [
           {
             "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "operator_identifier",
             "named": true
           }
         ]
@@ -4220,6 +4304,10 @@
       "multiple": true,
       "required": true,
       "types": [
+        {
+          "type": "actor_declaration",
+          "named": true
+        },
         {
           "type": "array",
           "named": true
@@ -5129,6 +5217,10 @@
         "required": true,
         "types": [
           {
+            "type": "actor_declaration",
+            "named": true
+          },
+          {
             "type": "block",
             "named": true
           },
@@ -5393,6 +5485,10 @@
       "multiple": true,
       "required": false,
       "types": [
+        {
+          "type": "actor_declaration",
+          "named": true
+        },
         {
           "type": "block",
           "named": true
@@ -5719,6 +5815,10 @@
       "multiple": true,
       "required": false,
       "types": [
+        {
+          "type": "actor_declaration",
+          "named": true
+        },
         {
           "type": "block",
           "named": true
@@ -6531,6 +6631,10 @@
           {
             "type": "identifier",
             "named": true
+          },
+          {
+            "type": "operator_identifier",
+            "named": true
           }
         ]
       }
@@ -6801,6 +6905,11 @@
     }
   },
   {
+    "type": "operator_identifier",
+    "named": true,
+    "fields": {}
+  },
+  {
     "type": "pair",
     "named": true,
     "fields": {
@@ -6952,6 +7061,10 @@
         "types": [
           {
             "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "operator_identifier",
             "named": true
           }
         ]
@@ -7565,11 +7678,16 @@
   {
     "type": "program",
     "named": true,
+    "root": true,
     "fields": {},
     "children": {
       "multiple": true,
       "required": false,
       "types": [
+        {
+          "type": "actor_declaration",
+          "named": true
+        },
         {
           "type": "block",
           "named": true
@@ -8494,6 +8612,10 @@
       "required": false,
       "types": [
         {
+          "type": "actor_declaration",
+          "named": true
+        },
+        {
           "type": "block",
           "named": true
         },
@@ -8620,6 +8742,10 @@
       "multiple": true,
       "required": false,
       "types": [
+        {
+          "type": "actor_declaration",
+          "named": true
+        },
         {
           "type": "block",
           "named": true
@@ -9172,6 +9298,10 @@
         "types": [
           {
             "type": "identifier",
+            "named": true
+          },
+          {
+            "type": "operator_identifier",
             "named": true
           }
         ]
@@ -10011,6 +10141,10 @@
       "required": true,
       "types": [
         {
+          "type": "actor_declaration",
+          "named": true
+        },
+        {
           "type": "array",
           "named": true
         },
@@ -10470,6 +10604,10 @@
     "named": false
   },
   {
+    "type": "actor",
+    "named": false
+  },
+  {
     "type": "any",
     "named": false
   },
@@ -10519,7 +10657,8 @@
   },
   {
     "type": "comment",
-    "named": true
+    "named": true,
+    "extra": true
   },
   {
     "type": "const",

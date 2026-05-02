@@ -414,19 +414,24 @@
   "extern" @keyword)
 
 (extern_function
-  name: (identifier) @function)
+  name: (_) @function)
 
 (extern_method
   "extern" @keyword
-  name: (identifier) @function.method
+  name: (_) @function.method
   "from" @keyword.import)
+
+; Operator identifiers (backtick-quoted: `==`, `<`, `[]`, etc.)
+; Highlight as function name — the backticks are part of the token
+; but the semantic meaning is "this is a function/method name".
+(operator_identifier) @function
 
 (class_extern_method
   (macro_decorator
     "@" @attribute
     name: (identifier) @attribute))
 (class_extern_method
-  name: (identifier) @function.method)
+  name: (_) @function.method)
 (class_extern_method
   "static" @keyword.modifier)
 (class_extern_method
@@ -583,6 +588,7 @@
   "type"
   "struct"
   "class"
+  "actor"
 ] @keyword.type
 
 ; ===========================================================================

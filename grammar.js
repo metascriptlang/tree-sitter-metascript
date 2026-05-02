@@ -115,6 +115,7 @@ module.exports = grammar({
       $.import_statement,
       $.export_statement,
       $.class_declaration,
+      $.actor_declaration,
       $.interface_declaration,
       $.struct_declaration,
       $.enum_declaration,
@@ -181,6 +182,7 @@ module.exports = grammar({
         $.variable_declaration,
         $.function_declaration,
         $.class_declaration,
+        $.actor_declaration,
         $.interface_declaration,
         $.struct_declaration,
         $.enum_declaration,
@@ -230,12 +232,20 @@ module.exports = grammar({
       '}',
     ),
 
+    actor_declaration: $ => seq(
+      repeat($.macro_decorator),
+      'actor',
+      field('name', $._type_identifier),
+      optional($.type_parameters),
+      field('body', $.class_body),
+    ),
+
     // static extern ok(val: T): Result<T, E> from "cName";
     class_extern_method: $ => seq(
       repeat($.macro_decorator),
       optional('static'),
       'extern',
-      field('name', $.identifier),
+      field('name', $._identifier_or_keyword),
       optional($.type_parameters),
       $.parameters,
       optional($.type_annotation),
@@ -385,7 +395,7 @@ module.exports = grammar({
 
     extern_function: $ => seq(
       'function',
-      field('name', $.identifier),
+      field('name', $._identifier_or_keyword),
       optional($.type_parameters),
       $.parameters,
       optional($.type_annotation),
@@ -419,7 +429,7 @@ module.exports = grammar({
     // extern name(params): type from "c_name";
     extern_method: $ => seq(
       'extern',
-      field('name', $.identifier),
+      field('name', $._identifier_or_keyword),
       $.parameters,
       optional($.type_annotation),
       optional(seq('from', $.string)),
@@ -1305,10 +1315,12 @@ module.exports = grammar({
     // Literals
     // =========================================================================
 
-    identifier: $ => token(choice(
-      /[a-zA-Z_$][a-zA-Z0-9_$]*/,
-      seq('`', repeat(choice(/[^`\\]/, /\\./)), '`'),
-    )),
+    identifier: $ => token(/[a-zA-Z_$][a-zA-Z0-9_$]*/),
+
+    // Backtick-quoted operator identifier: `==`, `<`, `!=`, `[]`, `[]=`, `+`, etc.
+    // Used as function/method names for operator overloading.
+    // Higher precedence than template_string to avoid ambiguity in function-name position.
+    operator_identifier: $ => prec(2, seq('`', token.immediate(/[^`\n]+/), '`')),
 
     number: $ => choice(
       /0[xX][0-9a-fA-F_]+[n]?/,
@@ -1354,6 +1366,7 @@ module.exports = grammar({
     // Identifier or contextual keyword - used for names that can be keywords
     _identifier_or_keyword: $ => choice(
       $.identifier,
+      $.operator_identifier,
       $._contextual_keyword,
     ),
 
